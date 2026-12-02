@@ -39,7 +39,7 @@ public class GraphTests {
 	 */
 	@Before
 	public void setUp() {
-		//graph = new ListaDeAdyacencias<Object, Object>(); //TODO: Descomentar y crear instancia del TDA a testear
+		graph = new MiGrafo<Object, Object>(); 
 		o1 = new Object();
 		Assume.assumeNotNull(graph);
 	}
@@ -174,7 +174,7 @@ public class GraphTests {
 	 */
 	@Test(expected = InvalidEdgeException.class)
 	public void endvertices_nullEdge_throwsIEE() {
-		graph.endvertices(null);
+		graph.endVertices(null);
 	}
 
 	/**
@@ -186,7 +186,7 @@ public class GraphTests {
 		Vertex<Object> v1 = graph.insertVertex(new Object());
 		Vertex<Object> v2 = graph.insertVertex(new Object());
 		Edge<Object> e = graph.insertEdge(v1, v2, new Object());
-		Vertex<Object> endVertices[] = graph.endvertices(e);
+		Vertex<Object> endVertices[] = graph.endVertices(e);
 		assertEquals("El método endVertices retorna un arreglo que no tiene exactamente dos vértices.", 2,
 				endVertices.length);
 		assertEquals(
